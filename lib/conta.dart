@@ -13,38 +13,48 @@ class Conta {
   }
 
   void enviar(double valor) {
-  if (_saldo >= valor) {
+    if (_saldo >= valor) {
       _saldo -= valor;
     }
-   imprimeSaldo();
+    imprimeSaldo();
   }
-  void imprimeSaldo(){
+
+  void imprimeSaldo() {
     print("O saldo atual de $titular, é R\$$_saldo.");
   }
 }
+
 // há atributos semelhantes da classe conta, entao criamos uma extensao
-class ContaCorrente extends Conta{
+class ContaCorrente extends Conta {
   double emprestimo = 300;
 
   ContaCorrente(super.titular, super._saldo);
   //sobrescrita de método
 
   @override
-  void enviar(double valor){
-    if (_saldo + emprestimo >= valor){
+  void enviar(double valor) {
+    if (_saldo + emprestimo >= valor) {
       _saldo -= valor;
       imprimeSaldo();
     }
   }
-
-
 }
 
-class ContaPoupanca extends Conta{
+class ContaPoupanca extends Conta {
   double rendimento = 0.05;
-  ContaPoupanca(super.titular,super._saldo);
+  ContaPoupanca(super.titular, super._saldo);
 
-  void calculaRendimento(){
+  void calculaRendimento() {
     _saldo += _saldo * rendimento;
+  }
+}
+
+class ContaSalario extends Conta {
+  String cnpjEmpresa;
+  String nomeEmpresa;
+  ContaSalario(this.nomeEmpresa, this.cnpjEmpresa, super.titular, super._saldo);
+  
+  void mensagemSalario(){
+    print("O salário da $nomeEmpresa, de CNPJ $cnpjEmpresa no valor de R\$$_saldo, foi depositado");
   }
 }
