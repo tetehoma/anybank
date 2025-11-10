@@ -1,8 +1,8 @@
 
 void main() {
   //representação do objeto/ instanciando uma classe
-  Conta contaMatheus = Conta("Matheus", 1000);
-  Conta contaRoberta = Conta("Roberta", 2000);
+  Conta contaMatheus = Conta(titular: "Matheus", saldo:  1000);
+  Conta contaRoberta = Conta(titular: "Roberta", saldo: 1000);
 
   List<Conta> contas = <Conta>[contaMatheus,contaRoberta];
 
@@ -14,10 +14,11 @@ void main() {
 }
 //POO - Programação orientada a objetos, criando uma classe
 class Conta{
+  //atributos da classe
   String titular;
   double saldo;
   //função construtora/ molde
-  Conta (this.titular, this.saldo);
+  Conta ({this.titular, this.saldo});
 }
 
 
