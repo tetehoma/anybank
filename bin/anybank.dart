@@ -1,5 +1,6 @@
 
 void main() {
+  //representação do objeto
   Conta contaMatheus = Conta("Matheus", 1000);
   Conta contaRoberta = Conta("Roberta", 2000);
 
@@ -10,7 +11,7 @@ void main() {
   print(conta.saldo);
  }
 }
-
+//POO - Programação orientada a objetos
 class Conta{
   String titular;
   double saldo;
