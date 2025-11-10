@@ -60,3 +60,44 @@ class ContaSalario extends Conta {
     print("O salário da $nomeEmpresa, de CNPJ $cnpjEmpresa no valor de R\$$_saldo, foi depositado");
   }
 }
+//propriedade que é comum e especifica de um objeto somente
+
+mixin Imposto{
+  double taxa = 0.03;
+
+  double valorTaxado(double valor){
+    return valor * taxa;
+  }
+}
+
+class ContaEmpresa extends Conta with Imposto{
+  ContaEmpresa(super.titular, super._saldo);
+  @override
+  void enviar(double valor){
+    if(_saldo >= valor + valorTaxado(valor)){
+      _saldo -= valor + valorTaxado(valor);
+      imprimeSaldo();
+    }
+  }
+  @override
+  void receber(double valor){
+    _saldo += valor - valorTaxado(valor);
+    imprimeSaldo();
+  }
+}
+class ContaInvestimento extends Conta with Imposto{
+  ContaInvestimento(super.titular, super._saldo);
+  @override
+  void enviar(double valor){
+      if(_saldo >= valor + valorTaxado(valor)){
+        _saldo -= valor + valorTaxado(valor);
+        imprimeSaldo();
+      }
+  }
+  @override
+  void receber(double valor){
+    _saldo += valor + valorTaxado(valor);
+    imprimeSaldo();
+  }
+  
+}
