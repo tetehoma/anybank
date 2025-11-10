@@ -10,19 +10,12 @@ void main() {
     print(conta.titular);
     print(conta.saldo);
   }
-  receber(contaMatheus, 500);
+  contaMatheus.receber(500);
   print(contaMatheus.saldo);
 
-  enviar(contaMatheus, 200);
-   print(contaMatheus.titular);
+  contaMatheus.enviar(200);
+  print(contaMatheus.titular);
   print(contaMatheus.saldo);
-}
-//função receber saldo
-void receber(Conta conta, double valor){
-  conta.saldo += valor;
-}
-void enviar(Conta conta, double valor){
-  conta.saldo -= valor;
 }
 //POO - Programação orientada a objetos, criando uma classe
 class Conta {
@@ -31,4 +24,13 @@ class Conta {
   double saldo;
   //função construtora/ molde
   Conta(this.titular, this.saldo);
+
+  //implmentando funcoes na classe
+  void receber(double valor) {
+    saldo += valor;
+  }
+
+  void enviar(double valor) {
+   saldo -= valor;
+  }
 }
