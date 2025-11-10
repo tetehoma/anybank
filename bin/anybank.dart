@@ -8,29 +8,33 @@ void main() {
   // iterando a lista de classe contas
   for (Conta conta in contas) {
     print(conta.titular);
-    print(conta.saldo);
+    print(conta._saldo);
   }
   contaMatheus.receber(500);
-  print(contaMatheus.saldo);
+  print(contaMatheus._saldo);
 
   contaMatheus.enviar(200);
   print(contaMatheus.titular);
-  print(contaMatheus.saldo);
+  print(contaMatheus._saldo);
 }
 //POO - Programação orientada a objetos, criando uma classe
 class Conta {
-  //atributos da classe
+  //atributos da classe/definindo como variavel privada
+  //o acesso é possivel porque a classe ainda esta aqui dentro
   String titular;
-  double saldo;
+  double _saldo;
   //função construtora/ molde
-  Conta(this.titular, this.saldo);
+  Conta(this.titular, this._saldo);
 
-  //implmentando funcoes na classe
+  //implmentando funcoes na classe/ metodos
   void receber(double valor) {
-    saldo += valor;
+    _saldo += valor;
   }
 
   void enviar(double valor) {
-   saldo -= valor;
+  if (_saldo >= valor) {
+      _saldo -= valor;
+    }
+   _saldo -= valor;
   }
 }
