@@ -1,4 +1,6 @@
-class Conta {
+
+//criando uma classe abstrata que nao pode ser acessada
+abstract class Conta {
   //atributos da classe/definindo como variavel privada
   //o acesso é possivel porque a classe ainda esta aqui dentro
   String titular;
