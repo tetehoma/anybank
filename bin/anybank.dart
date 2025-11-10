@@ -3,17 +3,12 @@ void main() {
   Conta contaMatheus = Conta("Matheus", 1000);
   Conta contaRoberta = Conta("Roberta", 2000);
 
-  List<Conta> contas = <Conta>[contaRoberta, contaMatheus];
+  List<Conta> contas = <Conta>[contaMatheus,contaRoberta];
 
-  //acessando valores
-  print(contaMatheus.titular);
-  print(contaMatheus.saldo);
-
-  print(contaRoberta.titular);
-  print(contaRoberta.saldo);
-  //alterar valor de saldo
-  contaRoberta.saldo = 5000;
-  print(contaRoberta.saldo);
+ for(Conta conta in contas){
+  print(conta.titular);
+  print(conta.saldo);
+ }
 }
 
 class Conta{
